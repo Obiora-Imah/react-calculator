@@ -21,7 +21,6 @@ const Calculator: React.FC = () => {
                     vals = splitString(input1, "+")
                     left = vals[0];
                     right = vals[1];
-                    console.log("left", left, "right", right, "operator", "+");
                     setResult((mergeValues(left, right, "+")).toString());
                     break;
                 case input1.indexOf("-") !== -1:
@@ -79,15 +78,9 @@ const Calculator: React.FC = () => {
     const mergeValues = (left: string, right: string, operator: string) => {
         let res = "";
         let vals =[];
-
-                console.log("right", right);
-                console.log("left", left);
-                console.log("operator", operator);
         switch (true) {
             case right.includes("+"):
                 vals = splitString(right, "+")
-                console.log("vals", vals);
-                console.log("left", left, "vals[0]", vals[0], "vals[1]", vals[1], "operator", operator);
                 res = (calculate(left, parseFloat(mergeValues(vals[0], vals[1], "+")).toString(), operator)).toString();
                 break;
             case right.includes("-"):
@@ -109,7 +102,6 @@ const Calculator: React.FC = () => {
                 break;
             default:
                 res = calculate(left, right, operator).toString();
-                console.log("default case", res);
                 break;
                 
         }
